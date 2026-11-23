@@ -1,0 +1,422 @@
+generator client {
+ provider="prisma-client-js"
+}
+datasource db {
+ provider="postgresql"
+ url=env("DATABASE_URL")
+}
+model Institution {
+  id String @id
+  name String
+  active Boolean
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  back_employer_institutions EmployerInstitution[]
+back_groups_0 Group[] @relation("groups_0")
+  back_users_0 User[] @relation("users_0")
+  back_practice_bases_0 PracticeBase[] @relation("practice_bases_0")
+  back_master_assignments_0 MasterAssignment[] @relation("master_assignments_0")
+  back_employer_assignments_0 EmployerAssignment[] @relation("employer_assignments_0")
+  back_practices_0 Practice[] @relation("practices_0")
+  back_calendar_days_0 CalendarDay[] @relation("calendar_days_0")
+  back_attendance_events_0 AttendanceEvent[] @relation("attendance_events_0")
+  back_invitations_0 Invitation[] @relation("invitations_0")
+  back_audit_logs_0 AuditLog[] @relation("audit_logs_0")
+  back_documents_0 Document[] @relation("documents_0")
+  back_import_jobs_0 ImportJob[] @relation("import_jobs_0")
+ @@map("institutions")
+}
+
+model Group {
+  id String @id
+  institution_id String
+  name String
+  archived Boolean
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_groups_0 Institution @relation("groups_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([id,institution_id])
+  @@unique([institution_id,name])
+  back_users_1 User[] @relation("users_1")
+  back_master_assignments_2 MasterAssignment[] @relation("master_assignments_2")
+  back_practices_4 Practice[] @relation("practices_4")
+  back_invitations_2 Invitation[] @relation("invitations_2")
+ @@map("groups")
+}
+
+model User {
+  id String @id
+  institution_id String?
+  group_id String?
+  name String
+  email String
+  role String
+  password_hash String
+  active Boolean
+  session_version Int
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  updated_at DateTime @db.Timestamptz(3)
+  r_users_0 Institution? @relation("users_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_users_1 Group? @relation("users_1", fields: [group_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([email])
+  @@unique([id,institution_id])
+  back_employer_institutions EmployerInstitution[]
+back_master_assignments_1 MasterAssignment[] @relation("master_assignments_1")
+  back_employer_assignments_1 EmployerAssignment[] @relation("employer_assignments_1")
+  back_practices_employer Practice[] @relation("practices_employer")
+  back_practices_1 Practice[] @relation("practices_1")
+  back_practices_2 Practice[] @relation("practices_2")
+  back_attendance_1 Attendance[] @relation("attendance_1")
+  back_attendance_events_2 AttendanceEvent[] @relation("attendance_events_2")
+  back_zone_changes_1 ZoneChange[] @relation("zone_changes_1")
+  back_sessions_0 Session[] @relation("sessions_0")
+  back_invitations_1 Invitation[] @relation("invitations_1")
+  back_idempotency_0 Idempotency[] @relation("idempotency_0")
+  back_audit_logs_1 AuditLog[] @relation("audit_logs_1")
+  back_notifications_0 Notification[] @relation("notifications_0")
+  back_documents_2 Document[] @relation("documents_2")
+  back_import_jobs_1 ImportJob[] @relation("import_jobs_1")
+ @@map("users")
+}
+
+model PracticeBase {
+  id String @id
+  institution_id String
+  name String
+  address String
+  archived Boolean
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_practice_bases_0 Institution @relation("practice_bases_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([id,institution_id])
+  back_employer_assignments_2 EmployerAssignment[] @relation("employer_assignments_2")
+  back_practices_3 Practice[] @relation("practices_3")
+  back_location_zones_0 PracticeLocationZone[] @relation("location_zones_0")
+  back_zone_changes_0 ZoneChange[] @relation("zone_changes_0")
+  back_qr_credentials_0 QrCredential[] @relation("qr_credentials_0")
+ @@map("practice_bases")
+}
+
+model MasterAssignment {
+  id String @id
+  institution_id String
+  master_id String
+  group_id String
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_master_assignments_0 Institution @relation("master_assignments_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_master_assignments_1 User @relation("master_assignments_1", fields: [master_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  r_master_assignments_2 Group @relation("master_assignments_2", fields: [group_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([master_id,group_id])
+ @@map("master_assignments")
+}
+
+model EmployerAssignment {
+  id String @id
+  institution_id String
+  employer_id String
+  base_id String
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_employer_assignments_0 Institution @relation("employer_assignments_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_employer_assignments_1 User @relation("employer_assignments_1", fields: [employer_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_employer_assignments_2 PracticeBase @relation("employer_assignments_2", fields: [base_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([employer_id,base_id])
+ @@map("employer_assignments")
+}
+
+model Practice {
+  id String @id
+  institution_id String
+  student_id String
+  master_id String
+  employer_id String?
+  hours_per_day Float @default(8)
+  r_practices_employer User? @relation("practices_employer", fields:[employer_id],references:[id],onDelete:Restrict,onUpdate:NoAction)
+  base_id String
+  group_id String
+  name String
+  start_date DateTime @db.Date
+  end_date DateTime @db.Date
+  status String
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_practices_0 Institution @relation("practices_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_practices_1 User @relation("practices_1", fields: [student_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  r_practices_2 User @relation("practices_2", fields: [master_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  r_practices_3 PracticeBase @relation("practices_3", fields: [base_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  r_practices_4 Group @relation("practices_4", fields: [group_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([id,institution_id])
+  back_attendance_0 Attendance[] @relation("attendance_0")
+  back_diaries_0 Diary[] @relation("diaries_0")
+  back_documents_1 Document[] @relation("documents_1")
+ @@map("practices")
+}
+
+model CalendarDay {
+  id String @id
+  institution_id String
+  date DateTime @db.Date
+  is_working Boolean
+  hours Float
+  version Int
+  r_calendar_days_0 Institution @relation("calendar_days_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([institution_id,date])
+ @@map("calendar_days")
+}
+
+model Attendance {
+  id String @id
+  institution_id String
+  practice_id String
+  date DateTime @db.Date
+  status String?
+  marked_by String
+  marked_at DateTime @db.Timestamptz(3)
+  source String
+  zone_version Int?
+  distance_meters Float?
+  accuracy_meters Float?
+  version Int
+  r_attendance_0 Practice @relation("attendance_0", fields: [practice_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  r_attendance_1 User @relation("attendance_1", fields: [marked_by], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([practice_id,date])
+  back_attendance_events_1 AttendanceEvent[] @relation("attendance_events_1")
+ @@map("attendance")
+}
+
+model AttendanceEvent {
+  id String @id
+  institution_id String
+  attendance_id String
+  actor_id String
+  old_status String?
+  new_status String?
+  reason String
+  created_at DateTime @db.Timestamptz(3)
+  r_attendance_events_0 Institution @relation("attendance_events_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_attendance_events_1 Attendance @relation("attendance_events_1", fields: [attendance_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_attendance_events_2 User @relation("attendance_events_2", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+ @@map("attendance_events")
+}
+
+model Diary {
+  id String @id
+  institution_id String
+  practice_id String
+  status String
+  comment String?
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_diaries_0 Practice @relation("diaries_0", fields: [practice_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([practice_id])
+  @@unique([id,institution_id])
+  back_diary_entries_0 DiaryEntry[] @relation("diary_entries_0")
+ @@map("diaries")
+}
+
+model DiaryEntry {
+  id String @id
+  institution_id String
+  diary_id String
+  date DateTime @db.Date
+  description String
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  updated_at DateTime @db.Timestamptz(3)
+  r_diary_entries_0 Diary @relation("diary_entries_0", fields: [diary_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([diary_id,date])
+ @@map("diary_entries")
+}
+
+model PracticeLocationZone {
+  id String @id
+  institution_id String
+  base_id String
+  latitude Float?
+  longitude Float?
+  radius_meters Int
+  version Int
+  updated_at DateTime @db.Timestamptz(3)
+  r_location_zones_0 PracticeBase @relation("location_zones_0", fields: [base_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([base_id])
+ @@map("location_zones")
+}
+
+model ZoneChange {
+  id String @id
+  institution_id String
+  base_id String
+  actor_id String
+  old_value String
+  new_value String
+  reason String
+  created_at DateTime @db.Timestamptz(3)
+  r_zone_changes_0 PracticeBase @relation("zone_changes_0", fields: [base_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  r_zone_changes_1 User @relation("zone_changes_1", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+ @@map("zone_changes")
+}
+
+model QrCredential {
+  id String @id
+  institution_id String
+  base_id String
+  token_hash String
+  encrypted_token String
+  revoked_at DateTime? @db.Timestamptz(3)
+  created_at DateTime @db.Timestamptz(3)
+  r_qr_credentials_0 PracticeBase @relation("qr_credentials_0", fields: [base_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([token_hash])
+ @@map("qr_credentials")
+}
+
+model Session {
+  id String @id
+  user_id String
+  token_hash String
+  session_version Int
+  expires_at DateTime @db.Timestamptz(3)
+  created_at DateTime @db.Timestamptz(3)
+  r_sessions_0 User @relation("sessions_0", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([token_hash])
+ @@map("sessions")
+}
+
+model Invitation {
+  id String @id
+  institution_id String
+  email String
+  role String
+  group_id String?
+  token_hash String
+  created_by String
+  expires_at DateTime @db.Timestamptz(3)
+  consumed_at DateTime? @db.Timestamptz(3)
+  revoked_at DateTime? @db.Timestamptz(3)
+  created_at DateTime @db.Timestamptz(3)
+  r_invitations_0 Institution @relation("invitations_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_invitations_1 User @relation("invitations_1", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_invitations_2 Group? @relation("invitations_2", fields: [group_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([token_hash])
+ @@map("invitations")
+}
+
+model PasswordReset {
+  id String @id
+  email String
+  code_hash String
+  attempts Int
+  locked_until DateTime? @db.Timestamptz(3)
+  expires_at DateTime @db.Timestamptz(3)
+  consumed_at DateTime? @db.Timestamptz(3)
+  created_at DateTime @db.Timestamptz(3)
+ @@map("password_resets")
+}
+
+model RateLimit {
+  id String @id
+  key_hash String
+  window Int
+  count Int
+  expires_at DateTime @db.Timestamptz(3)
+  @@unique([key_hash,window])
+ @@map("rate_limits")
+}
+
+model Idempotency {
+  id String @id
+  user_id String
+  key String
+  request_hash String
+  response String
+  expires_at DateTime @db.Timestamptz(3)
+  r_idempotency_0 User @relation("idempotency_0", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([user_id,key])
+ @@map("idempotency")
+}
+
+model AuditLog {
+  id String @id
+  institution_id String?
+  actor_id String?
+  action String
+  entity_type String
+  entity_id String
+  details String
+  created_at DateTime @db.Timestamptz(3)
+  r_audit_logs_0 Institution? @relation("audit_logs_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_audit_logs_1 User? @relation("audit_logs_1", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+ @@map("audit_logs")
+}
+
+model Notification {
+  id String @id
+  institution_id String
+  user_id String
+  title String
+  message String
+  read_at DateTime? @db.Timestamptz(3)
+  created_at DateTime @db.Timestamptz(3)
+  r_notifications_0 User @relation("notifications_0", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+ @@map("notifications")
+}
+
+model EmailOutbox {
+  id String @id
+  recipient String
+  encrypted_payload String
+  attempts Int
+  next_attempt_at DateTime @db.Timestamptz(3)
+  sent_at DateTime? @db.Timestamptz(3)
+  last_error String?
+  lease_until DateTime? @db.Timestamptz(3)
+  created_at DateTime @db.Timestamptz(3)
+ @@map("email_outbox")
+}
+
+model Document {
+  id String @id
+  institution_id String
+  practice_id String?
+  uploaded_by String
+  title String
+  object_key String
+  category String @default("MATERIAL")
+  mime String
+  size_bytes Int
+  sha256 String
+  status String
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_documents_0 Institution @relation("documents_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_documents_1 Practice? @relation("documents_1", fields: [practice_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  r_documents_2 User @relation("documents_2", fields: [uploaded_by], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([object_key])
+ @@map("documents")
+}
+
+model ImportJob {
+  id String @id
+  institution_id String
+  created_by String
+  encrypted_rows String
+  expires_at DateTime @db.Timestamptz(3)
+  consumed_at DateTime? @db.Timestamptz(3)
+  version Int
+  created_at DateTime @db.Timestamptz(3)
+  r_import_jobs_0 Institution @relation("import_jobs_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  r_import_jobs_1 User @relation("import_jobs_1", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: NoAction)
+ @@map("import_jobs")
+}
+model EmployerInstitution {
+ id String @id
+ employer_id String
+ institution_id String
+ created_at DateTime @db.Timestamptz(3)
+ employer User @relation(fields:[employer_id],references:[id],onDelete:Restrict,onUpdate:NoAction)
+ institution Institution @relation(fields:[institution_id],references:[id],onDelete:Restrict,onUpdate:NoAction)
+ @@unique([employer_id,institution_id])
+ @@index([institution_id], map:"idx_employer_membership_institution")
+ @@map("employer_institutions")
+}

@@ -1,0 +1,13 @@
+ALTER TABLE practices ADD COLUMN employer_id TEXT;
+ALTER TABLE practices ADD COLUMN hours_per_day DOUBLE PRECISION NOT NULL DEFAULT 8;
+ALTER TABLE practices ADD CONSTRAINT practice_hours CHECK(hours_per_day>0 AND hours_per_day<=12);
+UPDATE practices SET employer_id=(SELECT MIN(e.employer_id) FROM employer_assignments e JOIN users u ON u.id=e.employer_id WHERE e.base_id=practices.base_id AND u.active=true AND u.role='EMPLOYER' HAVING COUNT(*)=1);
+UPDATE practices SET status='DRAFT',version=version+1 WHERE status='ACTIVE' AND employer_id IS NULL;
+ALTER TABLE practices ADD CONSTRAINT practice_employer_fk FOREIGN KEY(employer_id,institution_id) REFERENCES users(id,institution_id) ON DELETE RESTRICT;
+ALTER TABLE practices ADD CONSTRAINT active_needs_employer CHECK(status<>'ACTIVE' OR employer_id IS NOT NULL);
+ALTER TABLE documents ADD COLUMN category TEXT NOT NULL DEFAULT 'MATERIAL';
+ALTER TABLE documents ADD CONSTRAINT document_category CHECK(category IN ('MATERIAL','PRACTICE','CONSENT'));
+CREATE INDEX idx_practices_employer ON practices(institution_id,employer_id);
+CREATE INDEX idx_practices_master ON practices(institution_id,master_id);
+CREATE INDEX idx_attendance_date ON attendance(institution_id,date);
+CREATE INDEX idx_diaries_status ON diaries(institution_id,status);

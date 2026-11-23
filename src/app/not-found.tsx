@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="service-page"><h1>Страница не найдена</h1><p>Проверьте адрес или вернитесь на главную.</p><a href="/">На главную</a></main>;}

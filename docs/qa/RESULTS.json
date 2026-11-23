@@ -1,0 +1,31 @@
+{
+  "version": "0.3.1",
+  "recordedAt": "2026-11-21T15:58:29.711603+00:00",
+  "tests": {
+    "total": 102,
+    "passed": 102,
+    "failed": 0,
+    "backend": 96,
+    "frontend": 6,
+    "adapter": "Node.js node:sqlite in-memory with foreign keys; serialized transactions"
+  },
+  "syntax": {
+    "checkedFiles": 38,
+    "errors": 0,
+    "engine": "esbuild; not full typecheck"
+  },
+  "postgres": {
+    "status": "not_executed",
+    "acceptanceTestsProvided": 1,
+    "skipped": 1,
+    "reason": "No PostgreSQL server / generated Prisma client in this environment"
+  },
+  "typecheck": {
+    "status": "not_completed",
+    "reason": "Missing Next.js/React types and backend dependencies in this environment; actual diagnostic log included"
+  },
+  "productionBuild": "not_executed",
+  "externalServices": "SMTP/S3/ClamAV not live-tested; injected adapters used in API tests",
+  "pdf": "Real A4 PDF generation, Cyrillic extraction and one internal visual inspection passed",
+  "xlsx": "Real workbook checked by openpyxl; formula injection escaping tested"
+}

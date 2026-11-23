@@ -1,0 +1,20 @@
+{
+  ".env.example": "7e6dbe1a3be4a5f024b5feb25060470365d70eab8c60896a30bdfbe1a7d25c8d",
+  "README-GEOAPIFY-RU.md": "ad1d7e9b3a3107b224791b40a8badd97bc225a08dde4c8e297e3b6195d29a98f",
+  "geoapify-patch-docs/CHANGED-FILES.txt": "fcc9b3985e9414f756771930a4301a242975ab58a01804551506915f592d7811",
+  "geoapify-patch-docs/TEST-REPORT.md": "daac845efd4fa5c00e3e5e55f15ba5b4780e2f435ee4f87f04c62056a17f20fa",
+  "geoapify-patch-docs/browser-fixture-interactions.log": "cbc80bc25e5b012155409ffee2fb16432528aabbcb310a00b34fdbe5fc0f45d2",
+  "geoapify-patch-docs/browser-loader-error.log": "c3cf455a113727ce53814800d155349eb4c139f0e08590db10cbe4aece604aed",
+  "geoapify-patch-docs/browser-missing-key.log": "b9a2b5c3c26a2a983bc797c0daa3a0164a6ea2605e9f23580270f2170f02708d",
+  "geoapify-patch-docs/screenshots/download-error-1440.png": "031ea9f481cfb0b4d06a77051b551c3b76f8749f198296bd5019ba5c25bfe469",
+  "geoapify-patch-docs/screenshots/download-error-390.png": "48668ffca7516373b903fcd7dd6b9d031d8f2a337661d16f92a15be33c67488c",
+  "geoapify-patch-docs/screenshots/missing-key-1440.png": "d4a698aea5e41dd1599c642ad39d9c49168741589a60046094a1ada73e68f8e3",
+  "geoapify-patch-docs/screenshots/missing-key-390.png": "fa34d9be0fdc4e7e703d3e9e603976e4476485bdaeeb40c96ad0a31c26a45835",
+  "geoapify-patch-docs/tests-198.log": "c696afde912b2b4a172b412632944581b4e5f318db422323c5bbc730c0bf90b4",
+  "src/components/zone-editor.tsx": "0d712f0caf92eac6ea04bd9484b3ec50b700474ab671426438e74488376c5d22",
+  "src/components/zone-map.module.css": "464db34591413371312d038f431546827f95b377e894c15bbe2c34cefc62bf87",
+  "src/components/zone-map.tsx": "da6bf07a4d51fb99b198795a01702396611ad99e40c42635d4839a03e6ac3f18",
+  "src/lib/geoapify.ts": "0f176261bdfafe991af01ba8263553183b522797ecd94de2863bdb50310c691e",
+  "src/lib/leaflet-loader.ts": "ec395e4d023a89db8a1e3198bfca4efd45ec89ffa910a9707eef4b6ed5249f71",
+  "tests/geoapify.test.ts": "f5d9137f9fb0c00a3618b11c04734cd9629e069c50d6ad1b0231f998b1c98d32"
+}

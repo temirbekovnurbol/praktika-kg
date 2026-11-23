@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="service-page" role="status"><div className="spinner"/><p>Загружаем страницу…</p></main>;}

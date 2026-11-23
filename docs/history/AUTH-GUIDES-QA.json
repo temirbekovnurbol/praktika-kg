@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "selector": ".auth-brand-logo",
+      "expected": {
+        "x": 56,
+        "y": 56,
+        "width": 318,
+        "height": 116
+      },
+      "actual": {
+        "x": 56,
+        "y": 56,
+        "width": 318,
+        "height": 116
+      },
+      "pass": true
+    },
+    {
+      "selector": ".auth-form-card",
+      "expected": {
+        "x": 780,
+        "y": 185,
+        "width": 520
+      },
+      "actual": {
+        "x": 779.984375,
+        "y": 185,
+        "width": 520,
+        "height": 572
+      },
+      "pass": true
+    },
+    {
+      "selector": ".auth-form-card h2",
+      "expected": {
+        "x": 780,
+        "y": 212,
+        "width": 520,
+        "height": 38
+      },
+      "actual": {
+        "x": 779.984375,
+        "y": 212,
+        "width": 520,
+        "height": 38
+      },
+      "pass": true
+    },
+    {
+      "selector": "#email",
+      "expected": {
+        "x": 780,
+        "y": 347,
+        "width": 520,
+        "height": 48
+      },
+      "actual": {
+        "x": 779.984375,
+        "y": 347,
+        "width": 520,
+        "height": 48
+      },
+      "pass": true
+    },
+    {
+      "selector": "#password",
+      "expected": {
+        "x": 780,
+        "y": 444,
+        "width": 520,
+        "height": 48
+      },
+      "actual": {
+        "x": 779.984375,
+        "y": 444,
+        "width": 520,
+        "height": 48
+      },
+      "pass": true
+    },
+    {
+      "selector": ".auth-submit",
+      "expected": {
+        "x": 780,
+        "y": 552,
+        "width": 520,
+        "height": 48
+      },
+      "actual": {
+        "x": 779.984375,
+        "y": 552,
+        "width": 520,
+        "height": 48
+      },
+      "pass": true
+    },
+    {
+      "selector": ".auth-security",
+      "expected": {
+        "x": 780,
+        "y": 632,
+        "width": 520
+      },
+      "actual": {
+        "x": 779.984375,
+        "y": 632,
+        "width": 520,
+        "height": 75
+      },
+      "pass": true
+    },
+    {
+      "selector": ".auth-process-row",
+      "expected": {
+        "x": 56,
+        "y": 578,
+        "width": 528,
+        "height": 67
+      },
+      "actual": {
+        "x": 56,
+        "y": 578,
+        "width": 527.984375,
+        "height": 67
+      },
+      "pass": true
+    },
+    {
+      "selector": ".auth-submit",
+      "property": "backgroundColor",
+      "expected": "rgb(0, 121, 255)",
+      "actual": "rgb(0, 121, 255)",
+      "pass": true
+    },
+    {
+      "selector": ".auth-brand",
+      "property": "backgroundColor",
+      "expected": "rgb(0, 53, 100)",
+      "actual": "rgb(0, 53, 100)",
+      "pass": true
+    },
+    {
+      "selector": ".auth-form-card h2",
+      "property": "fontSize",
+      "expected": "32px",
+      "actual": "32px",
+      "pass": true
+    },
+    {
+      "selector": ".auth-form-card h2",
+      "property": "fontWeight",
+      "expected": "700",
+      "actual": "700",
+      "pass": true
+    },
+    {
+      "selector": "#email",
+      "property": "borderRadius",
+      "expected": "4px",
+      "actual": "4px",
+      "pass": true
+    },
+    {
+      "selector": ".auth-field",
+      "property": "fontSize",
+      "expected": "14px",
+      "actual": "14px",
+      "pass": true
+    },
+    {
+      "selector": ".auth-field",
+      "property": "fontWeight",
+      "expected": "500",
+      "actual": "500",
+      "pass": true
+    }
+  ],
+  "horizontalOverflow": false,
+  "rememberMeCheckbox": true,
+  "fontVerification": "Inter dependency declared but unavailable offline; tested with Guides-approved Noto Sans fallback. Glyph pixel matching unverified.",
+  "reference": "Pixso Guides 5:25412; 1440x960",
+  "browserRegressionChecks": 17,
+  "nextProductionBuild": "NOT VERIFIED"
+}

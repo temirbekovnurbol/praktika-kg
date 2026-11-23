@@ -1,0 +1,57 @@
+{
+  "name": "praktika-kg-start",
+  "version": "0.3.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "postinstall": "prisma generate",
+    "setup:local": "node scripts/setup-local.mjs",
+    "db:migrate": "node --env-file=.env.local node_modules/prisma/build/index.js migrate deploy",
+    "db:generate": "prisma generate",
+    "bootstrap": "node --env-file=.env.local --import tsx scripts/bootstrap.ts",
+    "worker": "node --env-file=.env.local --import tsx scripts/worker.ts",
+    "test:backend": "node --import tsx --test --test-concurrency=1 tests/backend/*.test.ts",
+    "test:postgres": "node --env-file=.env.test.local --import tsx --test tests/postgres/*.test.ts",
+    "storage:init": "node --env-file=.env.local --import tsx scripts/init-storage.ts",
+    "test:all": "npm test && npm run test:backend",
+    "setup:test-cabinets": "node --env-file=.env.local --import tsx scripts/setup-test-cabinets.ts"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "zod": "^4.0.0",
+    "react-hook-form": "^7.62.0",
+    "@hookform/resolvers": "^5.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.0",
+    "@radix-ui/react-slot": "^1.2.0",
+    "server-only": "^0.0.1",
+    "@fontsource-variable/inter": "^5.0.0",
+    "@prisma/client": "6.19.0",
+    "nodemailer": "^7.0.0",
+    "@aws-sdk/client-s3": "^3.0.0",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.20.0",
+    "@types/google.maps": "^3.58.0",
+    "prisma": "6.19.0",
+    "@types/nodemailer": "^7.0.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

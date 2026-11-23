@@ -1,0 +1,29 @@
+{
+  "scope": "Offline frontend tests; fixture invitation used only by test harness; no real backend or DB tested",
+  "syntaxFiles": 18,
+  "workspaceBundle": "passed",
+  "unitTests": 6,
+  "browserChecks": [
+    "layout login 1440",
+    "layout register 1440",
+    "layout forgot-password 1440",
+    "layout reset-password 1440",
+    "layout login 768",
+    "layout register 768",
+    "layout forgot-password 768",
+    "layout reset-password 768",
+    "layout login 390",
+    "layout register 390",
+    "layout forgot-password 390",
+    "layout reset-password 390",
+    "login validation",
+    "503 fails closed; no false login",
+    "no invitation -> no open privilege registration",
+    "reset password confirmation",
+    "valid invitation readonly email; no role selector"
+  ],
+  "pageErrors": [],
+  "nextProductionBuild": "NOT VERIFIED: npm registry ENOTFOUND",
+  "fullTypecheck": "NOT VERIFIED: dependencies unavailable",
+  "backendIntegration": "NOT IMPLEMENTED/NOT TESTED"
+}
