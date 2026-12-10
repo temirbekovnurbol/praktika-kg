@@ -449,9 +449,13 @@ export async function admin(
         url.searchParams.get("end") ?? s.today(c).slice(0, 4) + "-12-31",
       );
     s.days(a, b);
+    const groupId = url.searchParams.get("groupId");
+    if (groupId) {
+      await one(d, "SELECT id FROM groups WHERE id=$1 AND institution_id=$2 AND archived=false", [groupId, u.institution_id]) || s.fail(404, "NOT_FOUND", "Группа не найдена.");
+    }
     const rows = await d.query(
-      "SELECT * FROM calendar_days WHERE institution_id=$1 AND date>=$2 AND date<=$3 ORDER BY date",
-      [u.institution_id, a, b],
+      "SELECT * FROM calendar_days WHERE institution_id=$1 AND group_id IS NOT DISTINCT FROM $4 AND date>=$2 AND date<=$3 ORDER BY date",
+      [u.institution_id, a, b, groupId],
     );
     return ok({
       items: rows.map((x) => ({
@@ -476,6 +480,7 @@ export async function admin(
             start: s.DAY,
             end: s.DAY,
             hours: z.number().positive().max(12),
+            groupId: s.ID,
             confirm: z.literal(true),
           })
           .strict(),
@@ -484,12 +489,13 @@ export async function admin(
     await d.transaction(async (tx) => {
       const a = await fresh(tx, c, r);
       s.role(a, "ADMIN");
+      if (!(await one(tx, "SELECT id FROM groups WHERE id=$1 AND institution_id=$2 AND archived=false", [b.groupId, a.institution_id]))) s.fail(404, "NOT_FOUND", "Группа не найдена.");
       for (const date of days) {
         const weekday = new Date(date + "T00:00:00Z").getUTCDay(),
           working = weekday !== 0 && weekday !== 6;
         await tx.query(
-          "INSERT INTO calendar_days(id,institution_id,date,is_working,hours,version) VALUES($1,$2,$3,$4,$5,0) ON CONFLICT(institution_id,date) DO NOTHING RETURNING id",
-          [s.id(), a.institution_id, date, working, working ? b.hours : 0],
+          "INSERT INTO calendar_days(id,institution_id,group_id,date,is_working,hours,version) VALUES($1,$2,$3,$4,$5,$6,0) ON CONFLICT(institution_id,group_id,date) DO NOTHING RETURNING id",
+          [s.id(), a.institution_id, b.groupId, date, working, working ? b.hours : 0],
         );
       }
       await s.audit(
@@ -525,7 +531,7 @@ export async function admin(
       s.role(a, "ADMIN");
       const v = await one(
         tx,
-        "SELECT * FROM calendar_days WHERE id=$1 AND institution_id=$2",
+          "SELECT * FROM calendar_days WHERE id=$1 AND institution_id=$2",
         [key, a.institution_id],
       );
       if (!v) s.fail(404, "NOT_FOUND", "Не найдено.");
@@ -533,8 +539,8 @@ export async function admin(
       if (
         await one(
           tx,
-          "SELECT id FROM practices WHERE institution_id=$1 AND status='COMPLETED' AND start_date<=$2 AND end_date>=$2 LIMIT 1",
-          [a.institution_id, v.date],
+          "SELECT id FROM practices WHERE institution_id=$1 AND group_id IS NOT DISTINCT FROM $3 AND status='COMPLETED' AND start_date<=$2 AND end_date>=$2 LIMIT 1",
+          [a.institution_id, v.date, v.group_id],
         )
       )
         s.fail(
@@ -545,8 +551,8 @@ export async function admin(
       if (
         await one(
           tx,
-          "SELECT id FROM attendance WHERE institution_id=$1 AND date=$2 LIMIT 1",
-          [a.institution_id, v.date],
+          "SELECT at.id FROM attendance at JOIN practices p ON p.id=at.practice_id AND p.institution_id=at.institution_id WHERE at.institution_id=$1 AND at.date=$2 AND p.group_id IS NOT DISTINCT FROM $3 LIMIT 1",
+          [a.institution_id, v.date, v.group_id],
         )
       )
         s.fail(

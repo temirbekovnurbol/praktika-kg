@@ -47,8 +47,8 @@ export async function base(d: DB, u: Row, key: string) {
 }
 export async function stats(d: DB, p: Row) {
   const days = await d.query(
-    "SELECT * FROM calendar_days WHERE institution_id=$1 AND date>=$2 AND date<=$3",
-    [p.institution_id, p.start_date, p.end_date],
+    "SELECT DISTINCT ON (date) * FROM calendar_days WHERE institution_id=$1 AND date>=$2 AND date<=$3 AND (group_id=$4 OR group_id IS NULL) ORDER BY date,(group_id IS NULL)",
+    [p.institution_id, p.start_date, p.end_date, p.group_id],
   );
   if (days.length !== s.days(p.start_date, p.end_date).length)
     s.fail(
@@ -273,8 +273,8 @@ export async function business(
               pp.id,
             ])
           : null;
-      const calendar=attendanceView&&pp?await one(d,'SELECT is_working FROM calendar_days WHERE institution_id=$1 AND date=$2',[pp.institution_id,date]):null;
-      const nextDays=attendanceView&&pp&&u.role==='EMPLOYER'?await d.query('SELECT date FROM calendar_days WHERE institution_id=$1 AND is_working=true AND date>$2 ORDER BY date LIMIT 3',[pp.institution_id,date]):[];
+      const calendar=attendanceView&&pp?await one(d,'SELECT is_working FROM calendar_days WHERE institution_id=$1 AND date=$2 AND (group_id=$3 OR group_id IS NULL) ORDER BY (group_id IS NULL) LIMIT 1',[pp.institution_id,date,pp.group_id]):null;
+      const nextDays=attendanceView&&pp&&u.role==='EMPLOYER'?await d.query('SELECT date FROM calendar_days WHERE institution_id=$1 AND is_working=true AND date>$2 AND (group_id=$3 OR group_id IS NULL) ORDER BY date,(group_id IS NULL) LIMIT 3',[pp.institution_id,date,pp.group_id]):[];
       items.push({
         institutionId:row.institution_id,institutionName:row.institution_name,groupId:row.group_id,
         startDate:pp?.start_date??null,endDate:pp?.end_date??null,
@@ -408,14 +408,14 @@ export async function business(
         s.fail(409, "PERIOD", "Дата недоступна.");
       const day = await one(
         tx,
-        "SELECT * FROM calendar_days WHERE institution_id=$1 AND date=$2",
-        [pp.institution_id, b.date],
+        "SELECT * FROM calendar_days WHERE institution_id=$1 AND date=$2 AND (group_id=$3 OR group_id IS NULL) ORDER BY (group_id IS NULL) LIMIT 1",
+        [pp.institution_id, b.date, pp.group_id],
       );
       if (!day?.is_working)
         s.fail(409, "WORKING_DAY", "Дата не является рабочим днём.");
       const future = await tx.query(
-          "SELECT date FROM calendar_days WHERE institution_id=$1 AND is_working=true AND date>$2 ORDER BY date LIMIT 3",
-          [pp.institution_id, b.date],
+          "SELECT date FROM calendar_days WHERE institution_id=$1 AND is_working=true AND date>$2 AND (group_id=$3 OR group_id IS NULL) ORDER BY date,(group_id IS NULL) LIMIT 3",
+          [pp.institution_id, b.date, pp.group_id],
         ),
         onTime = future.length === 3 && s.today(c) <= future[2].date;
       if (!onTime && (a.role !== "ADMIN" || b.reason.length < 10))

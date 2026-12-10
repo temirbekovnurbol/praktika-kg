@@ -41,6 +41,7 @@ model Group {
   back_master_assignments_2 MasterAssignment[] @relation("master_assignments_2")
   back_practices_4 Practice[] @relation("practices_4")
   back_invitations_2 Invitation[] @relation("invitations_2")
+  back_calendar_days_1 CalendarDay[] @relation("calendar_days_group")
  @@map("groups")
 }
 
@@ -157,12 +158,14 @@ model Practice {
 model CalendarDay {
   id String @id
   institution_id String
+  group_id String?
   date DateTime @db.Date
   is_working Boolean
   hours Float
   version Int
   r_calendar_days_0 Institution @relation("calendar_days_0", fields: [institution_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  @@unique([institution_id,date])
+  r_calendar_days_group Group? @relation("calendar_days_group", fields: [group_id,institution_id], references: [id,institution_id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([institution_id,group_id,date])
  @@map("calendar_days")
 }
 

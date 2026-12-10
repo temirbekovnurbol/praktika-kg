@@ -55,6 +55,10 @@ export async function invite(
     "UPDATE invitations SET revoked_at=$1 WHERE email=$2 AND institution_id=$3 AND consumed_at IS NULL AND revoked_at IS NULL RETURNING id",
     [s.now(c), b.email, institution],
   );
+  await d.query(
+    "DELETE FROM email_outbox WHERE recipient=$1 AND sent_at IS NULL",
+    [b.email],
+  );
   const raw = s.token(),
     id = s.id(),
     expires = s.after(c, 48 * 3600000);

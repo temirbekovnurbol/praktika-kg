@@ -274,8 +274,8 @@ export async function qr(
           s.fail(409, "ZONE_NOT_CONFIGURED", "Зона не настроена.");
         const day = await one(
           tx,
-          "SELECT * FROM calendar_days WHERE institution_id=$1 AND date=$2",
-          [a.institution_id, date],
+          "SELECT * FROM calendar_days WHERE institution_id=$1 AND date=$2 AND (group_id=$3 OR group_id IS NULL) ORDER BY (group_id IS NULL) LIMIT 1",
+          [a.institution_id, date, pp.group_id],
         );
         if (!day?.is_working)
           s.fail(409, "NON_WORKING_DAY", "Самоотметка недоступна в этот день.");
